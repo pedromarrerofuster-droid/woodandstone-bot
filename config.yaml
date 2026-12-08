@@ -9,9 +9,10 @@ human_figure_ratio: 0.2
 
 # Estilo visual común de la cuenta (se añade a cada prompt de imagen)
 visual_style: >
-  editorial luxury photography, natural materials (wood and stone), soft golden or blue-hour light,
-  medium-format camera look, shallow depth of field where appropriate, refined muted palette,
-  architectural-digest quality, no text, no logos, no watermarks
+  photorealistic professional photograph, indistinguishable from a real photo taken on location,
+  shot on a full-frame camera (e.g. Sony A7R V or Hasselblad X2D) with a prime lens, natural and physically accurate light,
+  true-to-life colors and materials (wood, stone, marble, glass), real textures, subtle imperfections, weathering and dust,
+  realistic depth of field and perspective, no oversaturation, no HDR look, no painterly or CGI feel, no glow, no text, no logos, no watermarks
 
 # Hashtags fijos (se añaden a los que proponga la IA; Instagram permite máximo 30)
 base_hashtags:

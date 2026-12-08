@@ -91,7 +91,7 @@ def plan_post(place: dict, cfg: dict, with_figure: bool) -> dict:
         f"Lugar: {place['name']} — {place['location']} (categoría: {place['category']}).\n"
         f"Figura humana artística IA: {'SÍ, incluye una' if with_figure else 'NO, sin personas'}.\n"
         f"Estilo visual de la cuenta: {cfg['visual_style']}\n\n"
-        "Devuelve: image_prompt (en inglés, detallado, describiendo el lugar real con precisión, encuadre vertical 4:5, "
+        "Devuelve: image_prompt (en inglés, detallado y fotorrealista: describe el lugar real con precisión arquitectónica, como lo vería un fotógrafo profesional in situ: punto de vista concreto, hora del día, objetivo y focal, luz natural creíble, materiales y texturas reales; encuadre vertical 4:5; evita todo lo que suene a ilustración o render, "
         "luz, composición y el estilo de la cuenta), caption_es, caption_en, hashtags (8-12) y alt_text "
         f"(descripción accesible de la imagen en {'inglés' if cfg.get('caption_language') == 'en' else 'español'}, máx. 200 caracteres)."
     )
