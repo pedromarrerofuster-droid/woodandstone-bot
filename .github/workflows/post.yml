@@ -1,0 +1,64 @@
+name: Publicar en Instagram
+
+on:
+  schedule:
+    # Todos los días a las 18:00 UTC (19:00 hora peninsular en invierno, 20:00 en verano).
+    # Cambia la hora aquí. Formato cron: minuto hora * * *
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Solo generar (no publicar)"
+        type: boolean
+        default: true
+      place:
+        description: "Lugar concreto (opcional, nombre exacto de places.yaml)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency: instagram-post
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Configurar git
+        run: |
+          git config user.name "woodandstone-bot"
+          git config user.email "actions@users.noreply.github.com"
+      - name: Generar y publicar
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID || secrets.IG_USER_ID }}
+          IMAGE_HOST: ${{ vars.IMAGE_HOST || 'github' }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          PLACE: ${{ inputs.place }}
+        run: |
+          ARGS=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
+          python src/post.py $ARGS
+      - name: Guardar imagen e historial
+        if: always()
+        run: |
+          git add posts data || true
+          git commit -m "Post $(date -u +%F)" || echo "Nada que guardar"
+          git pull --rebase && git push
+      - name: Subir imagen como artefacto (para revisar en modo prueba)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: post
+          path: posts/
+          retention-days: 14

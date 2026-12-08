@@ -1,0 +1,48 @@
+# Lugares y construcciones reales que alimentan la cuenta.
+# Añade o quita libremente. category: architecture | landscape | luxury | art
+places:
+  - {name: "Fallingwater (Frank Lloyd Wright)", location: "Pennsylvania, USA", category: architecture}
+  - {name: "Therme Vals (Peter Zumthor)", location: "Vals, Switzerland", category: architecture}
+  - {name: "Casa Batlló (Antoni Gaudí)", location: "Barcelona, Spain", category: architecture}
+  - {name: "Sagrada Família, interior", location: "Barcelona, Spain", category: architecture}
+  - {name: "Alhambra, Patio de los Leones", location: "Granada, Spain", category: architecture}
+  - {name: "Mezquita-Catedral de Córdoba", location: "Córdoba, Spain", category: architecture}
+  - {name: "Museo Guggenheim Bilbao", location: "Bilbao, Spain", category: architecture}
+  - {name: "Ciudad de las Artes y las Ciencias", location: "Valencia, Spain", category: architecture}
+  - {name: "Jameos del Agua (César Manrique)", location: "Lanzarote, Spain", category: art}
+  - {name: "Casa Malaparte", location: "Capri, Italy", category: architecture}
+  - {name: "Villa Savoye (Le Corbusier)", location: "Poissy, France", category: architecture}
+  - {name: "Barcelona Pavilion (Mies van der Rohe)", location: "Barcelona, Spain", category: architecture}
+  - {name: "Salk Institute (Louis Kahn)", location: "La Jolla, USA", category: architecture}
+  - {name: "Church of the Light (Tadao Ando)", location: "Osaka, Japan", category: architecture}
+  - {name: "Chichu Art Museum (Tadao Ando)", location: "Naoshima, Japan", category: art}
+  - {name: "Louvre Abu Dhabi (Jean Nouvel)", location: "Abu Dhabi, UAE", category: luxury}
+  - {name: "Burj Al Arab", location: "Dubai, UAE", category: luxury}
+  - {name: "Amangiri resort", location: "Utah, USA", category: luxury}
+  - {name: "Hotel Il Pellicano", location: "Porto Ercole, Italy", category: luxury}
+  - {name: "Belmond Hotel Caruso", location: "Ravello, Italy", category: luxury}
+  - {name: "Monaco harbour at dusk", location: "Monte Carlo, Monaco", category: luxury}
+  - {name: "Lake Como villas, Villa del Balbianello", location: "Lenno, Italy", category: luxury}
+  - {name: "Santorini caldera, Oia", location: "Santorini, Greece", category: landscape}
+  - {name: "Dolomites, Tre Cime di Lavaredo", location: "Italy", category: landscape}
+  - {name: "Lofoten Islands", location: "Norway", category: landscape}
+  - {name: "Kyoto, Arashiyama bamboo grove", location: "Kyoto, Japan", category: landscape}
+  - {name: "Petra, Al-Khazneh", location: "Jordan", category: architecture}
+  - {name: "Taj Mahal at sunrise", location: "Agra, India", category: architecture}
+  - {name: "Angkor Wat", location: "Siem Reap, Cambodia", category: architecture}
+  - {name: "Machu Picchu", location: "Cusco, Peru", category: landscape}
+  - {name: "Teide National Park", location: "Tenerife, Spain", category: landscape}
+  - {name: "Roque Nublo", location: "Gran Canaria, Spain", category: landscape}
+  - {name: "Mallorca, Serra de Tramuntana", location: "Mallorca, Spain", category: landscape}
+  - {name: "Pantheon, Rome", location: "Rome, Italy", category: architecture}
+  - {name: "Opéra Garnier, grand staircase", location: "Paris, France", category: luxury}
+  - {name: "Palace of Versailles, Hall of Mirrors", location: "Versailles, France", category: luxury}
+  - {name: "Sydney Opera House", location: "Sydney, Australia", category: architecture}
+  - {name: "Glass House (Philip Johnson)", location: "Connecticut, USA", category: architecture}
+  - {name: "Habitat 67 (Moshe Safdie)", location: "Montreal, Canada", category: architecture}
+  - {name: "Jewel Changi waterfall", location: "Singapore", category: architecture}
+  - {name: "Sheikh Zayed Grand Mosque", location: "Abu Dhabi, UAE", category: architecture}
+  - {name: "Iceland, Diamond Beach (Jökulsárlón)", location: "Iceland", category: landscape}
+  - {name: "Cappadocia, hot-air balloons", location: "Türkiye", category: landscape}
+  - {name: "Amalfi Coast, Positano", location: "Italy", category: landscape}
+  - {name: "Marrakech, Jardin Majorelle", location: "Morocco", category: art}

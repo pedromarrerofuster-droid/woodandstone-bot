@@ -1,0 +1,32 @@
+# Configuración editorial de @woodandstoneworld
+account: woodandstoneworld
+
+# Idiomas del texto del post: "es", "en" o "es+en" (bilingüe, recomendado para alcance internacional)
+caption_language: "es+en"
+
+# Proporción de posts con figuras humanas (siempre 100% generadas por IA, nunca personas reales)
+human_figure_ratio: 0.2
+
+# Estilo visual común de la cuenta (se añade a cada prompt de imagen)
+visual_style: >
+  editorial luxury photography, natural materials (wood and stone), soft golden or blue-hour light,
+  medium-format camera look, shallow depth of field where appropriate, refined muted palette,
+  architectural-digest quality, no text, no logos, no watermarks
+
+# Hashtags fijos (se añaden a los que proponga la IA; Instagram permite máximo 30)
+base_hashtags:
+  - "#woodandstoneworld"
+  - "#luxuryarchitecture"
+  - "#architecturephotography"
+  - "#aiart"
+max_hashtags: 15
+
+# Aviso obligatorio de contenido generado con IA (se añade siempre al final del texto)
+ai_disclosure: "Imagen generada con IA, inspirada en un lugar real · AI-generated image inspired by a real place."
+
+# Modelos (cámbialos aquí si salen versiones nuevas)
+text_model: "claude-opus-5-5"
+image_model: "gpt-image-2.6-sunburst"
+
+# Cuántos días deben pasar antes de repetir un mismo lugar
+avoid_repeat_days: 120

@@ -1,0 +1,24 @@
+name: Renovar token de Instagram
+
+# Solo hace falta si el token es de "Instagram Login" (empieza por "IG", caduca a los 60 días).
+# Los tokens de usuario del sistema (inicio de sesión unificado) no caducan y este flujo los ignora.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Renovar y guardar
+        env:
+          GH_TOKEN: ${{ secrets.GH_SECRETS_PAT }}
+          OLD: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          if [[ "$OLD" != IG* ]]; then echo "Token que no caduca: nada que renovar"; exit 0; fi
+          if [ -z "$GH_TOKEN" ]; then echo "Falta el secreto GH_SECRETS_PAT"; exit 1; fi
+          NEW=$(curl -fsS "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${OLD}" | jq -r .access_token)
+          if [ -z "$NEW" ] || [ "$NEW" = "null" ]; then echo "No se pudo renovar el token"; exit 1; fi
+          echo "::add-mask::$NEW"
+          gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" --body "$NEW"
