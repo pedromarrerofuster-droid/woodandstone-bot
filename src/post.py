@@ -78,19 +78,22 @@ que no se parezcan a ninguna persona real ni famosa. Trátalas de forma muy art�
 de espaldas, a contraluz, en movimiento, pequeñas en el encuadre o como elemento escultórico. Nunca menores,
 nunca desnudos, nunca contenido sexualizado.
 
-Texto del post: elegante, evocador y breve (2-4 frases por idioma), con un dato real e interesante del lugar
+Texto del post: elegante, evocador y breve (2-4 frases por idioma), con tono cálido e inspirador de viaje y estilo de vida, con un dato real e interesante del lugar
 (arquitecto, año, material, historia). Sin emojis excesivos (máximo 1). No inventes datos: si no estás seguro,
 no lo menciones. No afirmes que la imagen es una fotografía real.
 
 Hashtags: relevantes y específicos del lugar y temática, sin espacios, empezando por #. No uses hashtags sobre IA (#aiart, #ai, #midjourney...)."""
 
 
-def plan_post(place: dict, cfg: dict, with_figure: bool) -> dict:
+def plan_post(place: dict, cfg: dict, with_figure: bool, lifestyle: str | None = None) -> dict:
     client = anthropic.Anthropic()  # lee ANTHROPIC_API_KEY
     ask = (
         f"Lugar: {place['name']} — {place['location']} (categoría: {place['category']}).\n"
         f"Figura humana artística IA: {'SÍ, incluye una' if with_figure else 'NO, sin personas'}.\n"
-        f"Estilo visual de la cuenta: {cfg['visual_style']}\n\n"
+        f"Público objetivo: {cfg.get('audience', 'general')}. Imagen y texto deben resultarle atractivos y aspiracionales.\n"
+        + (f"Detalle de estilo de vida a integrar con naturalidad (sin tapar el lugar, que sigue siendo protagonista): {lifestyle}.\n" if lifestyle else "")
+        + (f"Si hay figura humana, que sea una mujer ficticia elegante, vista de espaldas, de perfil o a lo lejos, estilo editorial de viajes.\n" if with_figure else "")
+        + f"Estilo visual de la cuenta: {cfg['visual_style']}\n\n"
         "Devuelve: image_prompt (en inglés, detallado y fotorrealista: describe el lugar real con precisión arquitectónica, como lo vería un fotógrafo profesional in situ: punto de vista concreto, hora del día, objetivo y focal, luz natural creíble, materiales y texturas reales; encuadre vertical 4:5; evita todo lo que suene a ilustración o render, "
         "luz, composición y el estilo de la cuenta), caption_es, caption_en, hashtags (8-12) y alt_text "
         f"(descripción accesible de la imagen en {'inglés' if cfg.get('caption_language') == 'en' else 'español'}, máx. 200 caracteres)."
@@ -244,7 +247,9 @@ def main() -> None:
     with_figure = random.random() < cfg.get("human_figure_ratio", 0.2)
     print(f"Lugar: {place['name']} | figura humana: {with_figure}")
 
-    plan = plan_post(place, cfg, with_figure)
+    lifestyle = random.choice(cfg["lifestyle_elements"]) if cfg.get("lifestyle_elements") and random.random() < cfg.get("lifestyle_ratio", 0.8) else None
+    print(f"Estilo de vida: {lifestyle}")
+    plan = plan_post(place, cfg, with_figure, lifestyle)
     prompt = f"{plan['image_prompt']}\n\nStyle: {cfg['visual_style']}"
     caption = build_caption(plan, cfg)
     print("Texto del post:\n" + caption)

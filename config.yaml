@@ -5,7 +5,25 @@ account: woodandstoneworld
 caption_language: "en"
 
 # Proporción de posts con figuras humanas (siempre 100% generadas por IA, nunca personas reales)
-human_figure_ratio: 0.2
+human_figure_ratio: 0.3
+
+# Público objetivo (decisión de Pedro, 08/12/2026): mujeres. Cada post incluye un detalle de estilo de vida
+# elegido al azar de esta lista, integrado de forma natural en la escena del lugar real.
+audience: "women who love travel, interior design, wellness and refined lifestyle"
+lifestyle_ratio: 0.8
+lifestyle_elements:
+  - "a breakfast tray with coffee, fresh fruit and croissants on a terrace with the view"
+  - "a linen dress and a straw hat resting on a chair, as if someone just stepped away"
+  - "fresh flowers arranged in a ceramic vase (peonies, bougainvillea, olive branches)"
+  - "a freestanding stone bathtub with a view, soft towels and candles"
+  - "an infinity pool or plunge pool with a sun lounger and a book"
+  - "a glass of champagne or a spritz on a marble table at golden hour"
+  - "a designer handbag, sunglasses and a leather travel journal on a table"
+  - "a cozy reading nook with cashmere throws, books and a cup of tea"
+  - "a spa or wellness corner: robes, eucalyptus, warm natural light"
+  - "a table set for an intimate dinner: linen, candles, local ceramics"
+  - "an open suitcase with neatly folded clothes, ready for travel"
+  - "a vintage bicycle with a basket of flowers parked by the entrance"
 
 # Estilo visual común de la cuenta (se añade a cada prompt de imagen)
 visual_style: >
