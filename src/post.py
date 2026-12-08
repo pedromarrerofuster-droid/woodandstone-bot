@@ -93,7 +93,7 @@ def plan_post(place: dict, cfg: dict, with_figure: bool) -> dict:
         f"Estilo visual de la cuenta: {cfg['visual_style']}\n\n"
         "Devuelve: image_prompt (en inglés, detallado, describiendo el lugar real con precisión, encuadre vertical 4:5, "
         "luz, composición y el estilo de la cuenta), caption_es, caption_en, hashtags (8-12) y alt_text "
-        "(descripción accesible de la imagen en español, máx. 200 caracteres)."
+        f"(descripción accesible de la imagen en {'inglés' if cfg.get('caption_language') == 'en' else 'español'}, máx. 200 caracteres)."
     )
     resp = client.beta.messages.create(
         model=cfg["text_model"],

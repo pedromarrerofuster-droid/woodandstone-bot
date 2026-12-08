@@ -2,7 +2,7 @@
 account: woodandstoneworld
 
 # Idiomas del texto del post: "es", "en" o "es+en" (bilingüe, recomendado para alcance internacional)
-caption_language: "es+en"
+caption_language: "en"
 
 # Proporción de posts con figuras humanas (siempre 100% generadas por IA, nunca personas reales)
 human_figure_ratio: 0.2
@@ -22,7 +22,7 @@ base_hashtags:
 max_hashtags: 15
 
 # Aviso obligatorio de contenido generado con IA (se añade siempre al final del texto)
-ai_disclosure: "Imagen generada con IA, inspirada en un lugar real · AI-generated image inspired by a real place."
+ai_disclosure: "AI-generated image inspired by a real place."
 
 # Modelos (cámbialos aquí si salen versiones nuevas)
 text_model: "claude-opus-5-5"
