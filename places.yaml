@@ -46,3 +46,28 @@ places:
   - {name: "Cappadocia, hot-air balloons", location: "Türkiye", category: landscape}
   - {name: "Amalfi Coast, Positano", location: "Italy", category: landscape}
   - {name: "Marrakech, Jardin Majorelle", location: "Morocco", category: art}
+  # Países objetivo (08/12/2026)
+  - {name: "Saint Basil's Cathedral, Red Square", location: "Moscow, Russia", category: architecture}
+  - {name: "Winter Palace and Hermitage, Palace Embankment", location: "Saint Petersburg, Russia", category: luxury}
+  - {name: "Peterhof Palace, Grand Cascade", location: "Saint Petersburg, Russia", category: luxury}
+  - {name: "Lake Baikal ice and shoreline", location: "Siberia, Russia", category: landscape}
+  - {name: "Angel Falls (Salto Ángel)", location: "Canaima, Venezuela", category: landscape}
+  - {name: "Los Roques archipelago", location: "Venezuela", category: landscape}
+  - {name: "Médanos de Coro dunes", location: "Falcón, Venezuela", category: landscape}
+  - {name: "Cartagena walled city, colonial balconies", location: "Cartagena, Colombia", category: architecture}
+  - {name: "Salt Cathedral of Zipaquirá", location: "Zipaquirá, Colombia", category: art}
+  - {name: "Guatapé and El Peñol rock", location: "Antioquia, Colombia", category: landscape}
+  - {name: "Cocora Valley wax palms", location: "Quindío, Colombia", category: landscape}
+  - {name: "Charyn Canyon", location: "Almaty Region, Kazakhstan", category: landscape}
+  - {name: "Kaindy Lake sunken forest", location: "Almaty Region, Kazakhstan", category: landscape}
+  - {name: "Bayterek Tower and Astana skyline", location: "Astana, Kazakhstan", category: architecture}
+  - {name: "Trakai Island Castle", location: "Trakai, Lithuania", category: architecture}
+  - {name: "Vilnius Old Town and Cathedral Square", location: "Vilnius, Lithuania", category: architecture}
+  - {name: "Curonian Spit dunes", location: "Neringa, Lithuania", category: landscape}
+  - {name: "Biltmore Estate", location: "Asheville, North Carolina, USA", category: luxury}
+  - {name: "Big Sur coast and Bixby Creek Bridge", location: "California, USA", category: landscape}
+  - {name: "Hearst Castle, Neptune Pool", location: "San Simeon, California, USA", category: luxury}
+  - {name: "Neuschwanstein Castle", location: "Bavaria, Germany", category: architecture}
+  - {name: "Elbphilharmonie", location: "Hamburg, Germany", category: architecture}
+  - {name: "Sanssouci Palace and vineyard terraces", location: "Potsdam, Germany", category: luxury}
+  - {name: "Königssee and St. Bartholomä church", location: "Bavaria, Germany", category: landscape}

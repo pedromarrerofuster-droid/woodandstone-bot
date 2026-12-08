@@ -5,11 +5,13 @@ account: woodandstoneworld
 caption_language: "en"
 
 # Proporción de posts con figuras humanas (siempre 100% generadas por IA, nunca personas reales)
-human_figure_ratio: 0.3
+human_figure_ratio: 0  # sin personas (decisión de Pedro, 08/12/2026)
 
 # Público objetivo (decisión de Pedro, 08/12/2026): mujeres. Cada post incluye un detalle de estilo de vida
 # elegido al azar de esta lista, integrado de forma natural en la escena del lugar real.
 audience: "women who love travel, interior design, wellness and refined lifestyle"
+# Países donde se promocionará la cuenta (se usan para el tono y los hashtags)
+target_countries: ["Russia", "Venezuela", "Colombia", "Kazakhstan", "Lithuania", "USA", "Germany"]
 lifestyle_ratio: 0.8
 lifestyle_elements:
   - "a breakfast tray with coffee, fresh fruit and croissants on a terrace with the view"

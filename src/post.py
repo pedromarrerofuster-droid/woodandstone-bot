@@ -91,6 +91,7 @@ def plan_post(place: dict, cfg: dict, with_figure: bool, lifestyle: str | None =
         f"Lugar: {place['name']} — {place['location']} (categoría: {place['category']}).\n"
         f"Figura humana artística IA: {'SÍ, incluye una' if with_figure else 'NO, sin personas'}.\n"
         f"Público objetivo: {cfg.get('audience', 'general')}. Imagen y texto deben resultarle atractivos y aspiracionales.\n"
+        + (f"Países donde se promociona la cuenta: {', '.join(cfg['target_countries'])}. Incluye 2-3 hashtags en inglés de viajes/estilo de vida con alcance en esos mercados.\n" if cfg.get('target_countries') else "")
         + (f"Detalle de estilo de vida a integrar con naturalidad (sin tapar el lugar, que sigue siendo protagonista): {lifestyle}.\n" if lifestyle else "")
         + (f"Si hay figura humana, que sea una mujer ficticia elegante, vista de espaldas, de perfil o a lo lejos, estilo editorial de viajes.\n" if with_figure else "")
         + f"Estilo visual de la cuenta: {cfg['visual_style']}\n\n"
