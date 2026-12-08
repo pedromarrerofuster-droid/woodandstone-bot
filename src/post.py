@@ -82,7 +82,7 @@ Texto del post: elegante, evocador y breve (2-4 frases por idioma), con un dato 
 (arquitecto, año, material, historia). Sin emojis excesivos (máximo 1). No inventes datos: si no estás seguro,
 no lo menciones. No afirmes que la imagen es una fotografía real.
 
-Hashtags: relevantes y específicos del lugar y temática, sin espacios, empezando por #."""
+Hashtags: relevantes y específicos del lugar y temática, sin espacios, empezando por #. No uses hashtags sobre IA (#aiart, #ai, #midjourney...)."""
 
 
 def plan_post(place: dict, cfg: dict, with_figure: bool) -> dict:
@@ -123,7 +123,8 @@ def build_caption(plan: dict, cfg: dict) -> str:
         if t.lower() not in {x.lower() for x in tags} and len(t) > 1:
             tags.append(t)
     tags = tags[: min(cfg.get("max_hashtags", 15), 30)]
-    caption = "\n\n".join(parts + [cfg["ai_disclosure"], " ".join(tags)])
+    disclosure = (cfg.get("ai_disclosure") or "").strip()
+    caption = "\n\n".join(parts + ([disclosure] if disclosure else []) + [" ".join(tags)])
     return caption[:2200]  # límite de Instagram
 
 
