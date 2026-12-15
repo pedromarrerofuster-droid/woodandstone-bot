@@ -94,8 +94,9 @@ def plan_post(place: dict, cfg: dict, with_figure: bool, lifestyle: str | None =
         + (f"Países donde se promociona la cuenta: {', '.join(cfg['target_countries'])}. Incluye 2-3 hashtags en inglés de viajes/estilo de vida con alcance en esos mercados.\n" if cfg.get('target_countries') else "")
         + (f"Detalle de estilo de vida a integrar con naturalidad (sin tapar el lugar, que sigue siendo protagonista): {lifestyle}.\n" if lifestyle else "")
         + (f"Si hay figura humana, que sea una mujer ficticia elegante, vista de espaldas, de perfil o a lo lejos, estilo editorial de viajes.\n" if with_figure else "")
+        + "Sin objetos de atrezo colocados delante (sillas con mantas, sombreros, bandejas, copas, bolsos, libros, maletas, flores puestas para la foto): solo lo que existe de verdad en el lugar, como en una foto documental real.\n"
         + f"Estilo visual de la cuenta: {cfg['visual_style']}\n\n"
-        "Devuelve: image_prompt (en inglés, detallado y fotorrealista: describe el lugar real con precisión arquitectónica, como lo vería un fotógrafo profesional in situ: punto de vista concreto, hora del día, objetivo y focal, luz natural creíble, materiales y texturas reales; encuadre vertical 4:5; evita todo lo que suene a ilustración o render, "
+        "Devuelve: image_prompt (en inglés, detallado y fotorrealista: describe el lugar real con precisión arquitectónica, como lo vería un fotógrafo profesional in situ: punto de vista concreto, hora del día, objetivo y focal, luz natural creíble, materiales y texturas reales; encuadre vertical 4:5; primer plano limpio, sin objetos de atrezo ni bodegones montados; evita todo lo que suene a ilustración o render, "
         "luz, composición y el estilo de la cuenta), caption_es, caption_en, hashtags (8-12) y alt_text "
         f"(descripción accesible de la imagen en {'inglés' if cfg.get('caption_language') == 'en' else 'español'}, máx. 200 caracteres)."
     )
