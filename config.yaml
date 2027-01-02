@@ -38,8 +38,8 @@ post_after_utc: "17:30"
 # Aviso de contenido generado con IA al final del texto. Vacío = no se añade (decisión de Pedro, 08/12/2026).
 ai_disclosure: ""
 # Etiqueta oficial "AI info" de Instagram (no cambia el texto). Desde el 02/12/2026 Instagram no recomienda
-# a gente nueva las imágenes realistas de IA que no la llevan. Pendiente de la decisión de Pedro.
-ai_label: false
+# a gente nueva las imágenes realistas de IA que no la llevan. Activada por Pedro el 02/01/2027.
+ai_label: true
 
 # Reel diario (Pedro, 02/01/2027): la imagen de cada día se publica también como reel vertical con movimiento de cámara.
 reel:
