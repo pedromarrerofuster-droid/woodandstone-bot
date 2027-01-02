@@ -34,6 +34,13 @@ max_hashtags: 15
 # Aviso de contenido generado con IA al final del texto. Vacío = no se añade (decisión de Pedro, 08/12/2026).
 ai_disclosure: ""
 
+# Reel diario (Pedro, 02/01/2027): la imagen de cada día se publica también como reel vertical con movimiento de cámara.
+reel:
+  enabled: true
+  seconds: 8
+  # false = solo en la pestaña Reels, para que la misma imagen no salga dos veces en la cuadrícula. true = también en el feed.
+  share_to_feed: false
+
 # Modelos (cámbialos aquí si salen versiones nuevas)
 text_model: "claude-opus-5-5"
 image_model: "gpt-image-2.6-sunburst"

@@ -7,7 +7,8 @@ Cada día, sin intervención:
 3. **OpenAI (gpt-image)** genera la imagen. Si el post lleva figura humana (20 % de las veces), es una persona **totalmente ficticia**, tratada de forma artística: silueta, de espaldas, a contraluz.
 4. La imagen se recorta a **1080×1350 (4:5)** en JPEG, que es el único formato que acepta la API.
 5. Se aloja en una URL pública y se publica con la **API oficial de Instagram** (`/media` y luego `/media_publish`).
-6. Se guarda en `data/history.json` y en `posts/`.
+6. La misma imagen se publica también como **reel** vertical (1080×1920, 8 s, sin música) con un movimiento de cámara lento. Se ajusta o se desactiva en `config.yaml` (`reel`). Si el reel falla, la foto ya está publicada y la ejecución sale en rojo en Actions.
+7. Se guarda en `data/history.json` y en `posts/`.
 
 Todo se ejecuta gratis en **GitHub Actions**, a las 18:00 UTC.
 

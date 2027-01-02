@@ -1,7 +1,8 @@
 """Pipeline de publicación automática para @woodandstoneworld.
 
 Flujo: elegir lugar real -> Claude escribe prompt de imagen + texto -> generar imagen IA
--> preparar JPEG 4:5 -> alojarla en una URL pública -> publicar con la API oficial de Instagram.
+-> preparar JPEG 4:5 -> alojarla en una URL pública -> publicar con la API oficial de Instagram
+-> publicar la misma imagen, animada, como reel.
 
 Uso:
     python src/post.py              # genera y publica
@@ -28,9 +29,12 @@ import requests
 import yaml
 from PIL import Image
 
+from reel import make_reel
+
 ROOT = Path(__file__).resolve().parent.parent
 HISTORY = ROOT / "data" / "history.json"
 POSTS_DIR = ROOT / "posts"
+REELS_DIR = ROOT / "reels"  # no se guarda en el repositorio: el vídeo se envía directamente a Instagram
 
 
 def env(name: str, default: str | None = None) -> str:
@@ -43,6 +47,11 @@ def env(name: str, default: str | None = None) -> str:
 # ---------------------------------------------------------------- 1. elegir lugar
 def load_history() -> list[dict]:
     return json.loads(HISTORY.read_text()) if HISTORY.exists() else []
+
+
+def save_history(history: list[dict]) -> None:
+    HISTORY.parent.mkdir(exist_ok=True)
+    HISTORY.write_text(json.dumps(history, ensure_ascii=False, indent=2))
 
 
 def pick_place(places: list[dict], history: list[dict], avoid_days: int) -> dict:
@@ -201,26 +210,20 @@ def git(*args: str) -> None:
 
 
 # ---------------------------------------------------------------- 5. publicar en Instagram
-def ig_publish(image_url: str, caption: str, alt_text: str) -> str:
+def ig_api() -> tuple[str, str, str, str]:
+    """Devuelve (URL base, versión, id de usuario, token)."""
     ver = os.environ.get("IG_API_VERSION", "v27.0")
     token = env("IG_ACCESS_TOKEN")
     # Tokens de Instagram (empiezan por "IG") van a graph.instagram.com; los de Facebook/sistema a graph.facebook.com.
     default_host = "graph.instagram.com" if token.startswith("IG") else "graph.facebook.com"
     host = os.environ.get("IG_GRAPH_HOST") or default_host
-    base = f"https://{host}/{ver}"
-    user = env("IG_USER_ID")
+    return f"https://{host}/{ver}", ver, env("IG_USER_ID"), token
 
-    payload = {"image_url": image_url, "caption": caption, "alt_text": alt_text, "access_token": token}
-    r = requests.post(f"{base}/{user}/media", data=payload, timeout=60)
-    if r.status_code >= 400 and "alt_text" in r.text:  # por si la versión de la API no acepta alt_text
-        payload.pop("alt_text")
-        r = requests.post(f"{base}/{user}/media", data=payload, timeout=60)
-    if r.status_code >= 400:
-        raise RuntimeError(f"Instagram rechazó el contenedor: {r.text}")
-    container = r.json()["id"]
 
+def ig_wait_and_publish(container: str) -> str:
+    base, _, user, token = ig_api()
     for _ in range(30):  # Meta recomienda consultar el estado hasta 5 min
-        s = requests.get(f"{base}/{container}", params={"fields": "status_code", "access_token": token}, timeout=30).json()
+        s = requests.get(f"{base}/{container}", params={"fields": "status_code,status", "access_token": token}, timeout=30).json()
         if s.get("status_code") == "FINISHED":
             break
         if s.get("status_code") in ("ERROR", "EXPIRED"):
@@ -231,6 +234,36 @@ def ig_publish(image_url: str, caption: str, alt_text: str) -> str:
     if r.status_code >= 400:
         raise RuntimeError(f"No se pudo publicar: {r.text}")
     return r.json()["id"]
+
+
+def ig_publish(image_url: str, caption: str, alt_text: str) -> str:
+    base, _, user, token = ig_api()
+    payload = {"image_url": image_url, "caption": caption, "alt_text": alt_text, "access_token": token}
+    r = requests.post(f"{base}/{user}/media", data=payload, timeout=60)
+    if r.status_code >= 400 and "alt_text" in r.text:  # por si la versión de la API no acepta alt_text
+        payload.pop("alt_text")
+        r = requests.post(f"{base}/{user}/media", data=payload, timeout=60)
+    if r.status_code >= 400:
+        raise RuntimeError(f"Instagram rechazó el contenedor: {r.text}")
+    return ig_wait_and_publish(r.json()["id"])
+
+
+def ig_publish_reel(video: Path, caption: str, share_to_feed: bool) -> str:
+    """Sube el vídeo directamente a Meta (subida "resumable", sin URL pública) y lo publica como reel."""
+    base, ver, user, token = ig_api()
+    r = requests.post(f"{base}/{user}/media", timeout=60, data={
+        "media_type": "REELS", "upload_type": "resumable", "caption": caption,
+        "share_to_feed": "true" if share_to_feed else "false", "access_token": token})
+    if r.status_code >= 400:
+        raise RuntimeError(f"Instagram rechazó el contenedor del reel: {r.text}")
+    container = r.json()["id"]
+    r = requests.post(
+        f"https://rupload.facebook.com/ig-api-upload/{ver}/{container}",
+        headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(video.stat().st_size)},
+        data=video.read_bytes(), timeout=300)
+    if r.status_code >= 400 or not r.json().get("success"):
+        raise RuntimeError(f"Falló la subida del vídeo: {r.text}")
+    return ig_wait_and_publish(container)
 
 
 # ---------------------------------------------------------------- main
@@ -258,11 +291,18 @@ def main() -> None:
 
     slug = re.sub(r"[^a-z0-9]+", "-", place["name"].lower()).strip("-")[:50]
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
-    img_path = to_instagram_jpeg(generate_image(prompt, cfg), POSTS_DIR / f"{stamp}-{slug}.jpg")
+    original = generate_image(prompt, cfg)
+    img_path = to_instagram_jpeg(original, POSTS_DIR / f"{stamp}-{slug}.jpg")
     (img_path.with_suffix(".json")).write_text(json.dumps({"place": place, "plan": plan, "caption": caption}, ensure_ascii=False, indent=2))
     print(f"Imagen: {img_path}")
 
+    reel_cfg = cfg.get("reel") or {}
+    reel_on = reel_cfg.get("enabled", False)
+    reel_path = REELS_DIR / f"{img_path.stem}.mp4"
+
     if args.dry_run:
+        if reel_on:
+            print(f"Reel: {make_reel(original, reel_path, reel_cfg.get('seconds', 8))}")
         print("Modo prueba: no se publica.")
         return
 
@@ -270,10 +310,16 @@ def main() -> None:
     media_id = ig_publish(url, caption, plan["alt_text"])
     print(f"Publicado. media_id={media_id}")
 
-    history.append({"date": dt.date.today().isoformat(), "place": place["name"], "category": place["category"],
-                    "media_id": media_id, "image": img_path.name, "figure": with_figure})
-    HISTORY.parent.mkdir(exist_ok=True)
-    HISTORY.write_text(json.dumps(history, ensure_ascii=False, indent=2))
+    entry = {"date": dt.date.today().isoformat(), "place": place["name"], "category": place["category"],
+                    "media_id": media_id, "image": img_path.name, "figure": with_figure}
+    history.append(entry)
+    save_history(history)  # antes del reel: si el reel falla, el post ya queda registrado
+
+    if reel_on:
+        make_reel(original, reel_path, reel_cfg.get("seconds", 8))
+        entry["reel_id"] = ig_publish_reel(reel_path, caption, reel_cfg.get("share_to_feed", False))
+        print(f"Reel publicado. media_id={entry['reel_id']}")
+        save_history(history)
 
 
 if __name__ == "__main__":
