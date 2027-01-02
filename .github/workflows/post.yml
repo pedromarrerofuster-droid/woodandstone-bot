@@ -55,10 +55,12 @@ jobs:
           git add posts data || true
           git commit -m "Post $(date -u +%F)" || echo "Nada que guardar"
           git pull --rebase && git push
-      - name: Subir imagen como artefacto (para revisar en modo prueba)
+      - name: Subir imagen y reel como artefacto (para revisar en modo prueba)
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: post
-          path: posts/
+          path: |
+            posts/
+            reels/
           retention-days: 14
