@@ -10,7 +10,7 @@ Cada día, sin intervención:
 6. La misma imagen se publica también como **reel** vertical (1080×1920, 8 s, sin música) con un movimiento de cámara lento. Se ajusta o se desactiva en `config.yaml` (`reel`). Si el reel falla, la foto ya está publicada y la ejecución sale en rojo en Actions.
 7. Se guarda en `data/history.json` y en `posts/`.
 
-Todo se ejecuta gratis en **GitHub Actions**, a las 18:00 UTC.
+Todo se ejecuta gratis en **GitHub Actions**, una vez al día a partir de las 17:30 UTC (`post_after_utc` en `config.yaml`).
 
 > **Por qué la API oficial y no un bot con tu contraseña:** la automatización por usuario y contraseña va contra las condiciones de Instagram y suele acabar en bloqueos o en la suspensión de la cuenta. La API oficial es gratuita, estable y permite hasta 100 publicaciones al día.
 
@@ -61,7 +61,7 @@ Las apps nuevas de Meta usan el "inicio de sesión unificado". Pasos que se sigu
 
 | Quiero… | Dónde |
 |---|---|
-| Cambiar la hora o la frecuencia | `.github/workflows/post.yml`, línea `cron` (está en UTC). Por ejemplo, `0 9,18 * * *` publica dos veces al día. |
+| Cambiar la hora | `config.yaml`, `post_after_utc` (en UTC). Si la pones después de las 21:00 o antes de las 13:30, ajusta también los avisos `cron` de `.github/workflows/post.yml`. |
 | Añadir o quitar lugares | `places.yaml` |
 | Cambiar el estilo visual, el idioma, los hashtags o el % de figuras humanas | `config.yaml` |
 | Cambiar de modelo de IA | `config.yaml` (`text_model`, `image_model`) |

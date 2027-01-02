@@ -24,15 +24,22 @@ visual_style: >
   realistic depth of field and perspective, no staged props or decor placed in the foreground (no chairs with blankets, hats, trays, glasses, bags, books, suitcases, flowers arranged for the camera),
   only what really exists at the place, no oversaturation, no HDR look, no painterly or CGI feel, no glow, no text, no logos, no watermarks
 
-# Hashtags fijos (se añaden a los que proponga la IA; Instagram permite máximo 30)
+# Hashtags fijos (se añaden a los que proponga la IA). Instagram recomienda y está imponiendo un máximo de 5.
 base_hashtags:
-  - "#woodandstoneworld"
   - "#luxuryarchitecture"
-  - "#architecturephotography"
-max_hashtags: 15
+max_hashtags: 5
+
+# Línea que invita a seguir la cuenta, antes de los hashtags. Vacío = no se añade.
+follow_line: "Follow @woodandstoneworld for a new place every day."
+
+# Hora (UTC) a partir de la cual se publica. 17:30 UTC = tarde-noche en Europa, Rusia y Kazajistán, mediodía en América.
+post_after_utc: "17:30"
 
 # Aviso de contenido generado con IA al final del texto. Vacío = no se añade (decisión de Pedro, 08/12/2026).
 ai_disclosure: ""
+# Etiqueta oficial "AI info" de Instagram (no cambia el texto). Desde el 02/12/2026 Instagram no recomienda
+# a gente nueva las imágenes realistas de IA que no la llevan. Pendiente de la decisión de Pedro.
+ai_label: false
 
 # Reel diario (Pedro, 02/01/2027): la imagen de cada día se publica también como reel vertical con movimiento de cámara.
 reel:

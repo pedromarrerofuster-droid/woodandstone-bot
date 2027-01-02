@@ -2,9 +2,9 @@ name: Publicar en Instagram
 
 on:
   schedule:
-    # Todos los días a las 18:00 UTC (19:00 hora peninsular en invierno, 20:00 en verano).
-    # Cambia la hora aquí. Formato cron: minuto hora * * *
-    - cron: "0 18 * * *"
+    # GitHub retrasa estos avisos hasta 5 horas, por eso hay varios al día. Publica solo el primero que llegue
+    # a partir de la hora de config.yaml (post_after_utc); los demás no hacen nada. Cambia la hora allí, no aquí.
+    - cron: "37 13-21 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -26,6 +26,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}  # lo último de la rama, para ver si hoy ya se ha publicado
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -48,6 +50,7 @@ jobs:
         run: |
           ARGS=""
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then ARGS="--scheduled"; fi
           python src/post.py $ARGS
       - name: Guardar imagen e historial
         if: always()
